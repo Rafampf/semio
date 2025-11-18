@@ -1,0 +1,310 @@
+{
+  "intents": [
+
+    {
+      "tag": "nome",
+      "patterns": [
+        "qual seu nome?", "qual e o seu nome?", "nome", "como voce se chama?", "chama",
+        "como voce e chamado?", "chamado", "seu nome?", "teu nome?", "nome da senhora?",
+        "como a senhora se chama?", "como posso chamar voce?", "me diga seu nome completo",
+        "tem algum apelido?", "tem outra forma que prefere ser chamada?"
+      ],
+      "responses": ["0"]
+    },
+
+    {
+      "tag": "cumprimento",
+      "patterns": [
+        "oi", "bom dia", "boa tarde", "boa noite", "ola", "oii", "opa", "eai?", "salve", "dale", "saudacao",
+        "saudacoes", "bem-vindo", "bem vindo", "tudo bem", "tudo certo", "como vai", "prazer"
+      ],
+      "responses": ["1"]
+    },
+
+    {
+      "tag": "idade",
+      "patterns": [
+        "qual sua idade?", "quantos anos voce tem?", "idade", "quantos anos?",
+        "voce tem quantos anos?", "idade da paciente?"
+      ],
+      "responses": ["2"]
+    },
+
+    {
+      "tag": "sexo",
+      "patterns": [
+        "qual seu sexo?", "sexo", "genero", "voce e homem ou mulher?", "voce e do sexo feminino ou masculino?"
+      ],
+      "responses": ["3"]
+    },
+
+    {
+      "tag": "queixa_principal",
+      "patterns": [
+        "qual seu problema?", "qual seu motivo de estar aqui?", "qual sua queixa?",
+        "o que te trouxe aqui?", "o que esta sentindo?", "o que voce tem?",
+        "qual e sua queixa principal?"
+      ],
+      "responses": ["4"]
+    },
+
+    {
+      "tag": "inicio_sintomas",
+      "patterns": [
+        "quando começou?", "há quanto tempo está assim?", "quando apareceram os sintomas?",
+        "quando começou seu problema?", "inicio dos sintomas", "quando notou pela primeira vez?",
+        "faz quanto tempo que sente isso?", "quando percebeu os primeiros sintomas?"
+      ],
+      "responses": ["5"]
+    },
+
+    {
+      "tag": "evolucao_sintomas",
+      "patterns": [
+        "como evoluiu?", "foi piorando ou melhorando?", "os sintomas pioraram?",
+        "o problema ficou mais forte com o tempo?", "houve piora?", "o que mudou desde o inicio?",
+        "a fraqueza aumentou?", "os sintomas aumentaram com o tempo?"
+      ],
+      "responses": ["6"]
+    },
+
+    {
+      "tag": "localizacao_sintomas",
+      "patterns": [
+        "onde sente a fraqueza?", "em que parte do corpo?", "a fraqueza e nos braços ou nas pernas?",
+        "em quais membros sente mais?", "afeta mais parte superior ou inferior do corpo?",
+        "onde estão os movimentos involuntários?"
+      ],
+      "responses": ["7"]
+    },
+
+    {
+      "tag": "fatores_agravantes",
+      "patterns": [
+        "o que piora seus sintomas?", "tem algo que faz piorar?", "alguma coisa deixa mais forte?",
+        "o que te faz sentir mais fraca?", "piora com esforço?"
+      ],
+      "responses": ["8"]
+    },
+
+    {
+      "tag": "fatores_amenizantes",
+      "patterns": [
+        "o que melhora seus sintomas?", "tem algo que ajuda a melhorar?", "alguma coisa alivia?",
+        "o que te faz sentir melhor?", "descansar ajuda?"
+      ],
+      "responses": ["9"]
+    },
+
+    {
+      "tag": "sintomas_associados",
+      "patterns": [
+        "tem outros sintomas?", "tem mais alguma coisa junto com isso?", "apresenta sintomas associados?",
+        "tem tontura, febre, falta de ar?", "tem dor?", "tem alteração na visão?",
+        "tem fraqueza em outros músculos?", "tem perda de peso?"
+      ],
+      "responses": ["10"]
+    },
+
+    {
+      "tag": "antecedentes_pessoais",
+      "patterns": [
+        "tem alguma doença?", "tem problemas de saude?", "historico medico", "tem alguma comorbidade?",
+        "ja teve alguma doenca grave?", "tem alguma condicao cronica?", "tem alergia?", "tem pressao alta ou diabetes?"
+      ],
+      "responses": ["11"]
+    },
+
+    {
+      "tag": "medicamentos_uso",
+      "patterns": [
+        "toma algum remedio?", "esta usando algum medicamento?", "quais remedios voce usa?",
+        "faz uso de remedios continuamente?", "esta em tratamento com remedios?"
+      ],
+      "responses": ["12"]
+    },
+
+    {
+      "tag": "cirurgias_anteriores",
+      "patterns": [
+        "ja fez alguma cirurgia?", "passou por alguma operacao?", "ja foi operada?",
+        "tem alguma cicatriz de cirurgia?", "ja precisou operar?"
+      ],
+      "responses": ["13"]
+    },
+
+    {
+      "tag": "historico_transfusao",
+      "patterns": [
+        "ja recebeu sangue?", "ja fez transfusao de sangue?", "historico de transfusao?",
+        "alguma vez precisou de transfusao?"
+      ],
+      "responses": ["14"]
+    },
+
+    {
+      "tag": "antecedentes_familiares",
+      "patterns": [
+        "tem doenca na familia?", "familia tem problema de saude?", "historico familiar de doenca?",
+        "algum parente com sintomas parecidos?", "tem parentes com mesma doenca?"
+      ],
+      "responses": ["15"]
+    },
+
+    {
+      "tag": "historico_ocupacional",
+      "patterns": [
+        "voce trabalha?", "qual sua profissao?", "qual seu trabalho?", "o que voce faz?",
+        "trabalha atualmente?", "tem ocupacao?"
+      ],
+      "responses": ["16"]
+    },
+
+    {
+      "tag": "historico_social",
+      "patterns": [
+        "voce mora com quem?", "mora sozinha?", "com quem voce vive?", "onde mora?",
+        "mora com familia?", "mora com os pais?"
+      ],
+      "responses": ["17"]
+    },
+
+    {
+      "tag": "habitos_vida",
+      "patterns": [
+        "voce fuma?", "e fumante?", "tem habito de fumar?", "fuma quanto por dia?",
+        "voce bebe?", "consome bebida alcoolica?", "bebe com frequencia?", "faz exercicio fisico?",
+        "pratica esportes?", "qual sua dieta?"
+      ],
+      "responses": ["18"]
+    },
+
+    {
+      "tag": "sintomas_gerais",
+      "patterns": [
+        "tem febre?", "voce teve febre?", "esta com febre?", "febre recente?", "temperatura alta?",
+        "teve calafrios?", "suores noturnos?"
+      ],
+      "responses": ["19"]
+    },
+    {
+      "tag": "perda_peso",
+      "patterns": [
+        "tem perda de peso?", "perdeu peso ultimamente?", "diminuio de peso?", "voce emagreceu?",
+        "perdeu peso sem querer?"
+      ],
+      "responses": [
+        "20"
+      ]
+    },
+    {
+      "tag": "fadiga_cansaço",
+      "patterns": [
+        "sente fadiga?", "esta cansada?", "sente cansaço excessivo?", "tem fraqueza?",
+        "esta muito cansada?", "cansaço facil?"
+      ],
+      "responses": [
+        "21"
+      ]
+    },
+    {
+      "tag": "sintomas_respiratorios",
+      "patterns": [
+        "tem falta de ar?", "sente falta de ar?", "tem tosse?", "tem chiado no peito?",
+        "tem dor no peito?", "tem respiração difícil?", "tem algum problema respiratório?"
+      ],
+      "responses": [
+        "22"
+      ]
+    },
+    {
+      "tag": "sintomas_cardiacos",
+      "patterns": [
+        "tem palpitação?", "sente o coração acelerado?", "tem dor no peito?", "tem arritmia?",
+        "tem desmaios?", "tem pressão alta?"
+      ],
+      "responses": [
+        "23"
+      ]
+    },
+    {
+      "tag": "sintomas_gastrointestinais",
+      "patterns": [
+        "tem dor abdominal?", "tem náusea?", "vomita?", "tem diarreia?", "tem prisão de ventre?",
+        "tem dificuldade para engolir?", "tem azia?", "tem refluxo?"
+      ],
+      "responses": [
+        "24"
+      ]
+    },
+    {
+      "tag": "sintomas_urinarios",
+      "patterns": [
+        "tem dor ao urinar?", "tem urgência para urinar?", "tem dificuldade para urinar?",
+        "tem sangue na urina?", "tem incontinência urinária?"
+      ],
+      "responses": [
+        "25"
+      ]
+    },
+    {
+      "tag": "sintomas_neurologicos",
+      "patterns": [
+        "tem tremores?", "tem perda de força?", "tem dormência?", "tem formigamento?",
+        "tem movimentos involuntários?", "tem dificuldade para falar?", "tem tontura?",
+        "tem convulsões?", "tem alterações na marcha?"
+      ],
+      "responses": [
+        "26"
+      ]
+    },
+    {
+      "tag": "sintomas_musculoesqueleticos",
+      "patterns": [
+        "tem dor nas articulações?", "tem inchaço?", "tem rigidez?", "tem fraqueza muscular?",
+        "tem dificuldade para mexer os membros?"
+      ],
+      "responses": [
+        "27"
+      ]
+    },
+    {
+      "tag": "sintomas_cutaneos",
+      "patterns": [
+        "tem manchas na pele?", "tem coceira?", "tem erupções?", "tem feridas?",
+        "tem palidez?", "tem alguma alteração na pele?"
+      ],
+      "responses": [
+        "28"
+      ]
+    },
+    {
+      "tag": "sintomas_hematologicos",
+      "patterns": [
+        "tem anemia?", "tem sangramentos?", "tem hematomas?", "tem sangramento fácil?",
+        "tem palidez?", "tem cansaço por causa do sangue?"
+      ],
+      "responses": [
+        "29"
+      ]
+    },
+    {
+      "tag": "sintomas_psiquiatricos",
+      "patterns": [
+        "tem depressao?", "tem ansiedade?", "tem problemas para dormir?", "tem alterações de humor?",
+        "tem dificuldade para se concentrar?"
+      ],
+      "responses": [
+        "30"
+      ]
+    },
+    {
+      "tag": "naosei",
+      "patterns": [
+        "torce para qual time", "futebol", "qual o melhor time", "presidente", "vota em quem", "politico",
+        "time", "qual seu time"
+      ],
+      "responses":  ["31"]
+    }
+  ]
+}

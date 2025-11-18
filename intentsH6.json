@@ -1,0 +1,11 @@
+{"intents":  [
+  {"tag": "treinamento",
+  "patterns": ["a"],
+  "responses":  ["0"]
+  },
+  {"tag": "naosei",
+  "patterns": ["torce para qual time", "futebol", "qual o melhor time", "presidente", "vota em quem", "politico",
+    "time", "qual seu time"],
+  "responses":  ["0"]
+  }
+]}

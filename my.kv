@@ -1,0 +1,1901 @@
+#:import NoTransition kivy.uix.screenmanager.NoTransition
+#:import SlideTransition kivy.uix.screenmanager.SlideTransition
+
+#:set pal1 (0, 80/255, 100/255, 1)
+#:set pal2 (250/255, 250/255, 240/255, 1)
+#:set pal3 (0, 20/255, 26/255, 1)
+
+<BackgroundColor@Widget>
+    background_color: 1, 1, 1, 1
+    canvas.before:
+        Color:
+            rgba: root.background_color
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+<BackgroundLabel@Label+BackgroundColor>
+    background_color: 1, 1, 1, 1
+
+
+<Moldura@FloatLayout>
+    size_hint: 0.82, 0.1
+    canvas:
+        Color:
+            rgba: pal3
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    FloatLayout:
+        size_hint: 1 - (0.025*300/634), 0.95
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        canvas:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+<Balao@FloatLayout>
+    size_hint: 0.82, 0.1
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [(0, 0), (root.width/7.5, root.width/7.5), (root.width/7.5, root.width/7.5), (root.width/7.5, root.width/7.5)]
+    FloatLayout:
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        canvas:
+            Color:
+                rgba: pal3
+            Line:
+                width: root.width/250
+                rounded_rectangle: (self.x, self.y, self.width, self.height, 0, root.width/7.5, root.width/7.5, root.width/7.5)
+
+<RoundedButton@Button>:
+    background_color: 37 / 256, 211 / 256, 102 / 256, 0  # the last zero is the critical on, make invisible
+    canvas.before:
+        Color:
+            rgba: 37 / 256, 211 / 256, 102 / 256, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [(self.r, self.r), (self.r, self.r), (0, 0), (self.r, self.r)]
+
+<RoundedBotButton@Button>:
+    background_color: 37 / 256, 211 / 256, 102 / 256, 0  # the last zero is the critical on, make invisible
+    canvas.before:
+        Color:
+            rgba: .85, .85, .85, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [(self.r, self.r), (self.r, self.r), (self.r, self.r), (0, 0)]
+
+<Fundo@FloatLayout>
+    FloatLayout:
+        pos_hint: {'top': 11/12}
+        canvas:
+            Color:
+                rgba: pal2
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+<TG@ToggleButton>
+    size_hint_y: None
+    font_size: self.height/2
+    height: app.height/16
+
+<Quadradinho@FloatLayout>
+    size_hint: 0.04, 0.04
+    pos_hint: {'x': 0.04, 'top': 0.84}
+    canvas.before:
+        Color:
+            rgba: .8, .8, .8, 1
+        Rectangle:
+            pos: self.x, self.y
+            size: self.width, self.height/2
+        Color:
+            rgba: .1, .1, .1, 1
+        Rectangle:
+            pos: self.x + self.width*0.15 , self.y + self.height/15
+            size: self.width/5, self.height*1.2
+        Rectangle:
+            pos: self.x + self.width*0.6 , self.y + self.height/15
+            size: self.width/5, self.height*1.2
+
+<Caderno@FloatLayout>:
+    FloatLayout:
+        size_hint: 0.96, 0.52
+        pos_hint: {'x': 0.02, 'top': 0.83}
+        canvas.before:
+            Color:
+                rgba: 0, 0, 0, 0.65
+            BoxShadow:
+                pos: self.pos
+                size: self.size
+                offset: 0, -1*self.height/15
+                blur_radius: self.height/8
+                spread_radius: -1*self.height/15, -1*self.height/15
+        canvas:
+            Color:
+                rgba: pal2
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Button:
+            background_color: 0,0,0,0
+            size_hint: 1,1
+            pos_hint: {'x':0, 'top': 1}
+    Quadradinho:
+        pos_hint: {'x': 0.0425, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.14, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.2375, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.335, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.4325, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.53, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.6275, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.725, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.8225, 'top': 0.845}
+    Quadradinho:
+        pos_hint: {'x': 0.92, 'top': 0.845}
+
+
+
+<CustomDropDown>:
+    TG:
+        text: 'Exame 1'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 2'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 3'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 4'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 5'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 6'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 7'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 8'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 9'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 10'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 11'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 12'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 13'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 14'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 15'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 16'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 17'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 18'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 19'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 20'
+        on_release: root.selecionar(self)
+    TG:
+        text: 'Exame 21'
+        on_release: root.selecionar(self)
+
+<Inicio>
+    FloatLayout:
+        canvas:
+            Color:
+                rgba: pal2
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Button:
+            text: "Iniciar o atendimento"
+            size_hint: 0.86, 1/14
+            pos_hint: {"center_x": 0.5, 'top': 0.24}
+            background_color: pal1
+            font_size: root.height/32
+            on_release:
+                app.root.transition.direction = "left"
+                app.root.current = "niveis"
+        Button:
+            text: "Saiba mais"
+            size_hint: 0.86, 1/14
+            pos_hint: {"center_x": 0.5, 'top': 0.16}
+            background_color: pal1
+            font_size: root.height/32
+            on_release:
+                app.root.transition.direction = "left"
+                app.root.current = "sbm"
+        Image:
+            source: "hempocket.png"
+            size_hint: 0.9, 0.8
+            pos_hint: {"center_x": 0.49, "center_y": 0.7}
+        Label:
+            text: "Um consultório no seu bolso."
+            font_size: root.height/34
+            pos_hint: {"center_x": 0.5, "center_y": 0.47}
+            color: pal3
+
+
+<Niveis>
+    fichapaciente: fichapaciente.__self__
+    on_pre_enter: self.remove_widget(self.ids.fichapaciente)
+    Fundo:
+        Label
+            id: carregando
+            text: "Carregando pacientes..."
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            font_size: self.height/30
+            color: pal3
+    ScrollView:
+        pos_hint: {"top": 1}
+        id: scrl
+        on_effect_cls: ScrollEffect
+        BoxLayout:
+            id: boxzona
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            Button:
+                background_normal: "branco.png"
+                background_color: 7/255, 200/255, 84/255, 0
+                font_size: root.height/28
+                size_hint_y: None
+                height: root.height/12 + root.height/300
+            GridLayout:
+                id: gradelvl
+                size_hint: 0.99, None
+                pos_hint: {'x': 0.005}
+                cols: 4
+                row_default_height: root.width/4
+                row_force_default: True
+                spacing: root.width/100, root.height/200
+                height: self.minimum_height
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            size_hint: 1, 1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Sala de Espera"
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            font_size: int(root.height/20)
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0,0,0,0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "inicio"
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+    FloatLayout:
+        id: fichapaciente
+        Button:
+            background_color: 0, 0, 0, 0.4
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        FloatLayout:
+            size_hint: 0.96, 0.2
+            pos_hint: {'x': 0.02, 'top': 0.75}
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.65
+                BoxShadow:
+                    pos: self.pos
+                    size: self.size
+                    offset: 0, -1*self.height/15
+                    blur_radius: self.height/8
+                    spread_radius: -1*self.height/15, -1*self.height/15
+            canvas:
+                Color:
+                    rgba: pal2
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Image:
+                id: imgficha
+                source: "pct1.jpg"
+                pos_hint: {'x': 0, 'top': 0.99}
+                size_hint: 0.45, 0.98
+            Label:
+                id: nomeficha
+                text: "Nomegrande"
+                font_size: self.parent.height/5
+                bold: True
+                color: pal3
+                pos_hint: {'x': 0.46, 'top': 0.98}
+                size_hint: None, None
+                width: self.texture_size[0]
+                height: self.texture_size[1]
+            Label:
+                id: idadeficha
+                text: "00 anos"
+                font_size: self.parent.height/6
+                color: pal3
+                pos_hint: {'x': 0.46, 'top': 0.78}
+                size_hint: None, None
+                width: self.texture_size[0]
+                height: self.texture_size[1]
+            Label:
+                id: prontuarioficha
+                text: "Prontuário: 71103"
+                font_size: self.parent.height/8
+                color: pal3
+                pos_hint: {'x': 0.46, 'top': 0.6}
+                size_hint: None, None
+                width: self.texture_size[0]
+                height: self.texture_size[1]
+            Button:
+                background_color: 0,0,0,0
+                size_hint: 1,1
+                pos_hint: {'x':0, 'top': 1}
+            Button:
+                pos_hint: {'x': 0.46, 'top': 0.34}
+                size_hint: 0.52, 0.25
+                text: "Chamar paciente"
+                font_size: self.parent.height/8
+                background_normal: "branco.png"
+                background_color: pal1
+                on_release:
+                    app.root.transition.direction = "left"
+                    app.root.current = "anm"
+
+
+
+<Anamnese>
+    pacienteampliado : pacienteampliado.__self__
+    fotoampliada : fotoampliada.__self__
+    checklist : checklist.__self__
+    errado : errado.__self__
+    on_pre_enter:
+        self.remove_widget(self.ids.fotoampliada)
+        self.remove_widget(self.ids.checklist)
+        self.remove_widget(self.ids.errado)
+    FloatLayout:
+        TextInput:
+            id: res_bot
+            text: 'a'
+            size_hint: 0.8, 1/8
+            pos_hint: {'top': 1}
+            multiline: True
+    Fundo
+    FloatLayout:
+        size_hint_y: 0.485
+        pos_hint: {'top': 0.9}
+        canvas:
+            Color:
+                rgba: pal2
+            Rectangle:
+                pos: self.pos
+                size: self.size
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            size_hint_y: None
+            height: root.height/12
+        ScrollView:
+            id: scroll
+            BoxLayout:
+                id: box
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+        GridLayout:
+            cols: 2
+            size_hint_y: None
+            height: self.minimum_height
+            CapitalInput:
+                id: dialogo
+                on_text_validate: root.add_new_widget()
+                size_hint_y: None
+                size_hint_x: None
+                height: self.minimum_height if self.minimum_height < root.height/8 else root.height/8
+                width: root.width*4/5
+            Button:
+                id: enviar
+                size_hint_y: None
+                size_hint_x: None
+                height: root.ids.dialogo.height
+                width: root.width*1/5
+                text: 'Enviar'
+                font_size: root.height/36
+                background_color: pal1
+                background_normal: "branco.png"
+                on_release: root.add_new_widget()
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        FotoFloatLayout:
+            id: paciente
+            source: "pct1.jpg"
+            size_hint: (0.8*634/300)/12, 0.8
+            pos_hint: {'x': 0.15, 'center_y': 0.5}
+            canvas:
+                Color:
+                    rgb: 1, 1, 1, 1
+                Ellipse:
+                    pos: self.pos
+                    size: self.size
+                    source: self.source
+                    angle_start: 0
+                    angle_end: 360
+        Button:
+            pos_hint: {'x': 0.15, 'center_y': 0.5}
+            size_hint: 0.15, 0.8
+            background_color: 0, 0.5, 0, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.add_widget(root.ids.fotoampliada)
+        Button:
+            pos_hint: {'x': 0.86, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0,0,.5,0
+            on_release:
+                app.root.transition.direction = "left"
+                root.next()
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0,0,0,0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "niveis"
+        Image:
+            source: "rarrow.png"
+            pos_hint: {'x': 0.88, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0.72, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: .5,0,0,0
+            on_release: root.abrelista()
+        Image:
+            source: "lista.png"
+            pos_hint: {'x': 0.74, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Label:
+            size_hint: 1, 1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Anamnese"
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            font_size: int(root.height/28)
+    FloatLayout:
+        id: fotoampliada
+        Button:
+            background_color: 0, 0, 0, 0.6
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        Image:
+            id: pacienteampliado
+            size_hint_x: 0.85
+            source: "pct1.jpg"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.75}
+    FloatLayout:
+        id: checklist
+        Button:
+            background_color: 0, 0, 0, 0.4
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        Caderno:
+            Label:
+                halign: "left"
+                font_size: root.height/35
+                text: 'Checklist'
+                text_size: self.width*0.96, None
+                size_hint: 0.96, None
+                pos_hint: {'x': 0.025, "top": 0.795}
+                height: self.texture_size[1]
+                color: pal3
+                bold: True
+            GridLayout:
+                cols: 1
+                row_force_default: True
+                row_default_height: root.height/35
+                size_hint: 0.8, 0.6
+                pos_hint: {"x": 0.05, "top": 0.75}
+                spacing: 0, root.height/150
+                Label:
+                    id: clnome
+                    text: "Nome"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+                Label:
+                    id: clidade
+                    text: "Idade"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+                Label:
+                    id: clqueixa
+                    text: "Queixa principal"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+                Label:
+                    id: clinicio
+                    text: "In" u'\u00ED' "cio"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+                Label:
+                    id: cldetalhes
+                    text: "HDA"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+                Label:
+                    id: clis
+                    text: "Interrogat" u'\u00F3' "rio Sintomatol" u'\u00F3' "gico"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+                Label:
+                    id: clantecedentes
+                    text: "Antecedentes"
+                    text_size: self.width, self.height
+                    halign: "left"
+                    font_size: root.height/45
+                    color: pal3
+                    markup: True
+    FloatLayout:
+        id: errado
+        Image:
+            source: "circulado.png"
+            size_hint: 0.18, 0.1
+            pos_hint: {"center_x": 0.79, "center_y": 0.96}
+        Button:
+            text: "Fa" u'\u00E7' "a mais perguntas para prosseguir"
+            font_size: root.height/38
+            size_hint: 0.9, 0.06
+            pos_hint: {"center_x": 0.5, "center_y": 0.65}
+            color: 0.47, 0, 0, 1
+            background_color: 233/255, 150/255, 122/255, 0.6
+        Button:
+            background_color: 0,0,0,0
+            on_release: self.parent.parent.remove_widget(self.parent)
+
+
+<ExameFisico>
+    resultadoef: resultadoef.__self__
+    textoexame: textoexame.__self__
+    ausculta: ausculta.__self__
+    palpacao: palpacao.__self__
+    on_pre_enter: self.remove_widget(self.ids.resultadoef), self.remove_widget(self.ids.ausculta), self.remove_widget(self.ids.palpacao)
+    Fundo:
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "rarrow.png"
+            pos_hint: {'x': 0.88, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "anm"
+        Button:
+            pos_hint: {'x': 0.86, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "left"
+                app.root.current = "ec"
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Exame Físico"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/24)
+
+    FloatLayout:
+        Image:
+            allow_stretch: True
+            keep_ratio: False
+            source: "silhueta.png"
+            size_hint: 1, 0.85
+            pos_hint: {"center_x": 0.4, "top": 0.85}
+        Image:
+            source: "inspecionar.png"
+            size_hint: 0.28, 0.17
+            pos_hint: {"center_x": 0.88, "top": 0.94}
+        Button:
+            id: inspecionar
+            size_hint: 0.2, 0.065
+            pos_hint: {"x": 0.78, "top": 0.89}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(1)
+        Image:
+            source: "auscultar.png"
+            size_hint: 0.25, 0.15
+            pos_hint: {"center_x": 0.88, "top": 0.81}
+        Button:
+            id: auscultar
+            size_hint: 0.2, 0.12
+            pos_hint: {"x": 0.78, "top": 0.795}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.add_ausculta()
+        Image:
+            source: "palpar.png"
+            size_hint: 0.25, 0.15
+            pos_hint: {"center_x": 0.88, "top": 0.68}
+        Button:
+            id: palpar
+            size_hint: 0.2, 0.1
+            pos_hint: {"x": 0.78, "top": 0.66}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.add_palpacao()
+
+
+    FloatLayout:
+        id: palpacao
+        Button:
+            id: extremidade1
+            size_hint: 138/300, 150/634
+            pos_hint: {"x": 51/300, "top": 150/634}
+            background_color: 1, 228/255, 181/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(6)
+        Button:
+            id: extremidade2
+            size_hint: 36/300, 115/634
+            pos_hint: {"x": 16/300, "top": 327/634}
+            background_color: 1, 228/255, 181/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(6)
+        Button:
+            id: extremidade3
+            size_hint: 36/300, 115/634
+            pos_hint: {"x": 187/300, "top": 327/634}
+            background_color: 1, 228/255, 181/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(6)
+        Button:
+            id: abdome
+            size_hint: 100/300, 76/634
+            pos_hint: {"x": 70/300, "top": 348/634}
+            background_color: 230/255, 170/255, 32/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(4)
+        Button:
+            id: fechapalpar
+            size_hint: 0.2, 0.1
+            pos_hint: {"x": 0.78, "top": 0.66}
+            background_color: 72/255, 209/255, 204/255, 0.3
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.remove_widget(self.parent)
+        Button:
+            size_hint: 0.2, 0.065
+            pos_hint: {"x": 0.78, "top": 0.89}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.remove_widget(self.parent), root.verexame(1)
+        Button:
+            size_hint: 0.2, 0.12
+            pos_hint: {"x": 0.78, "top": 0.795}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.remove_widget(self.parent), root.add_ausculta()
+
+    FloatLayout:
+        id: ausculta
+        Button:
+            id: pulmao
+            size_hint: 100/300, 90/634
+            pos_hint: {"x": 70/300, "top": 438/634}
+            background_color: 72/255, 209/255, 204/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(3)
+        Button:
+            id: coracao
+            size_hint: 45/300, 49/634
+            pos_hint: {"x": 118/300, "top": 409/634}
+            background_color: 198/255, 20/255, 20/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(2)
+        Button:
+            id: abdome
+            size_hint: 100/300, 76/634
+            pos_hint: {"x": 70/300, "top": 348/634}
+            background_color: 230/255, 170/255, 32/255, 0.05
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.verexame(5)
+        Button:
+            id: fecharauscultar
+            size_hint: 0.2, 0.12
+            pos_hint: {"x": 0.78, "top": 0.795}
+            background_color: 72/255, 209/255, 204/255, 0.3
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.remove_widget(self.parent)
+        Button:
+            id: inspecionar
+            size_hint: 0.2, 0.065
+            pos_hint: {"x": 0.78, "top": 0.89}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.remove_widget(self.parent), root.verexame(1)
+        Button:
+            id: palpar
+            size_hint: 0.2, 0.1
+            pos_hint: {"x": 0.78, "top": 0.66}
+            background_color: 72/255, 209/255, 204/255, 0
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: root.remove_widget(self.parent), root.add_palpacao()
+
+    FloatLayout:
+        id: resultadoef
+        Button:
+            background_color: 0, 0, 0, 0.4
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        Caderno
+        Label:
+            id: textoexame
+            halign: "left"
+            font_size: root.height/45
+            text: 'blah blah ' * 100
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.75}
+            height: self.texture_size[1]
+            color: pal3
+        Label:
+            id: nomeexame
+            halign: "left"
+            font_size: root.height/35
+            text: 'blah blah ' * 100
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.8}
+            height: self.texture_size[1]
+            color: pal3
+            bold: True
+
+
+
+<Complementares>
+    resultadoec: resultadoec.__self__
+    Fundo:
+    Balao:
+        size_hint: 0.7, 0.08
+        pos_hint: {'x': 0.27, 'top': 0.85}
+    Moldura:
+        pos_hint: {'top': 0.7, 'center_x': 0.5}
+        Button
+            pos_hint: {'top': 0.99, 'center_x': 0.5}
+            background_color: 1, 1, 1, 0.1
+            background_normal: "branco.png"
+            on_release: root.verexames(0)
+    Moldura:
+        pos_hint: {'top': 0.55, 'center_x': 0.5}
+        Button
+            pos_hint: {'top': 0.99, 'center_x': 0.5}
+            background_color: 1, 1, 1, 0.1
+            background_normal: "branco.png"
+            on_release: root.verexames(1)
+    Moldura:
+        pos_hint: {'top': 0.4, 'center_x': 0.5}
+        Button
+            pos_hint: {'top': 0.99, 'center_x': 0.5}
+            background_color: 1, 1, 1, 0.1
+            background_normal: "branco.png"
+            on_release: root.verexames(2)
+    Moldura:
+        pos_hint: {'top': 0.25, 'center_x': 0.5}
+        Button
+            pos_hint: {'top': 0.99, 'center_x': 0.5}
+            background_color: 1, 1, 1, 0.1
+            background_normal: "branco.png"
+            on_release: root.verexames(3)
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "rarrow.png"
+            pos_hint: {'x': 0.88, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "ef"
+        Button:
+            pos_hint: {'x': 0.86, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "left"
+                app.root.current = "hip"
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Exames Complementares"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/33)
+    FloatLayout:
+        Label:
+            size_hint: 0.6, 0.1
+            color: (pal3)
+            text: "Trouxe esses exames. Você\npode dar uma olhada, doutor?"
+            pos_hint: {'x': 0.325, "top": 0.865}
+            font_size: int(root.height/42)
+        Label:
+            color: (pal3)
+            text: "Hemograma"
+            halign: "left"
+            font_size: root.height/33
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.28, "top": 0.67}
+            height: self.texture_size[1]
+        Label:
+            color: (pal3)
+            text: "Exames laboratoriais"
+            halign: "left"
+            font_size: root.height/33
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.28, "top": 0.52}
+            height: self.texture_size[1]
+        Label:
+            color: (pal3)
+            text: "Exames de imagem"
+            halign: "left"
+            font_size: root.height/33
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.28, "top": 0.37}
+            height: self.texture_size[1]
+            halign: 'left'
+        Label:
+            size_hint: 0.6, 0.1
+            color: (pal3)
+            text: "Outros exames"
+            halign: "left"
+            font_size: root.height/33
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.28, "top": 0.22}
+            height: self.texture_size[1]
+        Image:
+            size_hint: 0.2, 0.2
+            pos_hint: {'x': 0.09, "top": 0.3}
+            source: "file.png"
+        Image:
+            size_hint: 0.2, 0.2
+            pos_hint: {'x': 0.09, "top": 0.45}
+            source: "file.png"
+        Image:
+            size_hint: 0.2, 0.2
+            pos_hint: {'x': 0.09, "top": 0.6}
+            source: "file.png"
+        Image:
+            size_hint: 0.2, 0.2
+            pos_hint: {'x': 0.09, "top": 0.75}
+            source: "file.png"
+    FloatLayout:
+        size_hint: 0.108*634/300, 0.108
+        pos_hint: {'center_x': 0.14, 'center_y': 0.85}
+        canvas:
+            Color:
+                rgb: pal3
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                angle_start: 0
+                angle_end: 360
+    FloatLayout:
+        id: circulopct
+        size_hint: 0.1*634/300, 0.1
+        pos_hint: {'center_x': 0.14, 'center_y': 0.85}
+        canvas:
+            Color:
+                rgb: 1, 1, 1, 1
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                source: root.background_source
+                angle_start: 0
+                angle_end: 360
+
+
+    FloatLayout:
+        id: resultadoec
+        Button:
+            background_color: 0, 0, 0, 0.6
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        Caderno
+        Label:
+            id: textoexame
+            halign: "left"
+            font_size: root.height/45
+            text: 'resultado'
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.75}
+            height: self.texture_size[1]
+            color: pal3
+            markup: True
+        Label:
+            id: nomeexame
+            halign: "left"
+            font_size: root.height/35
+            text: 'Título'
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.8}
+            height: self.texture_size[1]
+            color: pal3
+            bold: True
+
+#<ExameComplementares>
+#    resultadoec: resultadoec.__self__
+#    verres: verres.__self__
+#    Fundo:
+#    FloatLayout:
+#        size_hint: 1, 1/12
+#        pos_hint: {'top': 1}
+#        canvas:
+#            Color:
+#                rgba: pal1
+#            Rectangle:
+#                pos: self.pos
+#                size: self.size
+#        Image:
+#            source: "rarrow.png"
+#            pos_hint: {'x': 0.88, 'center_y': 0.5}
+#            size_hint: 0.1, 0.6
+#        Image:
+#            source: "larrow.png"
+#            pos_hint: {'x': 0.02, 'center_y': 0.5}
+#            size_hint: 0.1, 0.6
+#        Button:
+#            pos_hint: {'x': 0, 'center_y': 0.5}
+#            size_hint: 0.14, 0.8
+#            background_color: 0, 0, 0, 0
+#            on_release:
+#                app.root.transition.direction = "right"
+#                app.root.current = "ef"
+#        Button:
+#            pos_hint: {'x': 0.86, 'center_y': 0.5}
+#            size_hint: 0.14, 0.8
+#            background_color: 0, 0, 0, 0
+#            on_release:
+#                app.root.transition.direction = "left"
+#                app.root.current = "hd" if root.solicitado else "ec"
+#        Label:
+#            size_hint: 1, 0.1
+#            color: (1, 0.95, 0.95, 0.9)
+#            text: "Exames Complementares"
+#            pos_hint: {"top": 0.55}
+#            font_size: int(root.height/33)
+#
+#    Label:
+#        id: listaexames
+#        halign: "left"
+#        font_size: root.height/45
+#        text: ''
+#        text_size: self.width*0.96, None
+#        size_hint: 0.96, None
+#        pos_hint: {'x': 0.02, "top": 0.75}
+#        height: self.texture_size[1]
+#        color: 28/255, 43/255, 99/255, 1
+#
+#    Label:
+#        halign: "left"
+#        font_size: root.height/32
+#        text: 'Exames selecionados:'
+#        bold: True
+#        text_size: self.width*0.96, None
+#        size_hint: 0.96, None
+#        pos_hint: {'x': 0.02, "top": 0.80}
+#        height: self.texture_size[1]
+#        color: 28/255, 43/255, 99/255, 1
+#
+#    Label:
+#        id: expert
+#        halign: "left"
+#        font_size: root.height/45
+#        text: ''
+#        text_size: self.width*0.96, None
+#        size_hint: 0.96, None
+#        pos_hint: {'x': 0.02, "top": 0.35}
+#        height: self.texture_size[1]
+#        color: 28/255, 43/255, 99/255, 0
+#
+#    Label:
+#        id: texpert
+#        halign: "left"
+#        font_size: root.height/32
+#        text: 'Exames pertinentes:'
+#        bold: True
+#        text_size: self.width*0.96, None
+#        size_hint: 0.96, None
+#        pos_hint: {'x': 0.02, "top": 0.40}
+#        height: self.texture_size[1]
+#        color: 28/255, 43/255, 99/255, 0
+#
+#    Button:
+#        id: solex
+#        size_hint: 0.3, None
+#        height: root.height/15
+#        pos_hint: {"x": 0.66, "top": 0.52}
+#        text: "Solicitar"
+#        font_size: self.height/2
+#        on_release: root.solicitarex()
+#
+#    FloatLayout:
+#        id: verres
+#        Button:
+#            size_hint: 0.6, None
+#            height: root.height/15
+#            pos_hint: {"x": 0.2, "top": 0.15}
+#            text: "Ver hemograma"
+#            font_size: int(self.height/2.2)
+#            on_release: root.hemograma()
+#        Button:
+#            size_hint: 0.6, None
+#            height: root.height/15
+#            pos_hint: {"x": 0.2, "top": 0.075}
+#            text: "Ver outros exames"
+#            font_size: int(self.height/2.2)
+#            on_release: root.exames()
+#
+#
+#    FloatLayout:
+#        size_hint: 1, 11/12
+#        pos_hint: {"top": 1}
+#        id: btnlistaex
+#
+#    FloatLayout:
+#        id: resultadoec
+#        Button:
+#            background_color: 0, 0, 0, 0.4
+#            background_normal: "branco.png"
+#            background_down: "branco.png"
+#            on_release: self.parent.parent.remove_widget(self.parent)
+#        Button:
+#            size_hint: 0.96, 0.5
+#            pos_hint: {'x': 0.02, "top": 0.85}
+#
+#        Caderno
+#        Label:
+#            id: textoexame
+#            halign: "left"
+#            font_size: root.height/45
+#            text: 'blah blah ' * 100
+#            text_size: self.width*0.96, None
+#            size_hint: 0.96, None
+#            pos_hint: {'x': 0.02, "top": 0.75}
+#            height: self.texture_size[1]
+#            color: pal3
+#            markup: True
+#        Label:
+#            id: nomeexame
+#            halign: "left"
+#            font_size: root.height/35
+#            text: 'blah blah ' * 100
+#            text_size: self.width*0.96, None
+#            size_hint: 0.96, None
+#            pos_hint: {'x': 0.02, "top": 0.8}
+#            height: self.texture_size[1]
+#            color: 28/255, 43/255, 99/255, 1
+#            bold: True
+#
+
+
+
+<Tabela>
+    Fundo:
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Image:
+            source: "rarrow.png"
+            pos_hint: {'x': 0.88, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Hipóteses Diagnósticas"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/33)
+
+    FloatLayout:
+        size_hint: 0.31*634/300, 0.31
+        pos_hint: {'center_x': 0.17, 'center_y': 0.75}
+        canvas:
+            Color:
+                rgb: pal3
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                angle_start: 0
+                angle_end: 360
+    FloatLayout:
+        size_hint: 0.3*634/300, 0.3
+        pos_hint: {'center_x': 0.17, 'center_y': 0.75}
+        canvas:
+            Color:
+                rgb: 1, 1, 1, 1
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                source: 'medico.png'
+                angle_start: 0
+                angle_end: 360
+    Balao:
+        size_hint: 0.7, 0.08
+        pos_hint: {'x': 0.27, 'top': 0.72}
+    FloatLayout:
+        Label:
+            size_hint: 0.6, 0.1
+            color: (pal3)
+            text: "Pegue um papel ou tablet\npara preencher esta tabela."
+            pos_hint: {'x': 0.325, "top": 0.735}
+            font_size: int(root.height/42)
+        Button:
+            size_hint: 0.37, 0.1
+            pos_hint: {'x': 0.56, 'top': 0.87}
+            background_down: "branco.png"
+            background_normal: "branco.png"
+            background_color: pal3
+        Image:
+            source: "tabela.png"
+            size_hint: 0.35, 0.2
+            pos_hint: {'x': 0.57, 'top': 0.92}
+        Button:
+            size_hint: 0.37, 0.1
+            pos_hint: {'x': 0.56, 'top': 0.87}
+            background_down: "branco.png"
+            background_normal: "branco.png"
+            background_color: 0, 0, 0, 0
+            text: "Fechar"
+            font_size: root.height/40
+            bold: True
+            color: pal3
+
+
+    Button:
+        background_down: "branco.png"
+        background_normal: "branco.png"
+        background_color: 0, 0, 0, 0.4
+        on_press:
+            app.root.transition = NoTransition()
+            app.root.current = "resp"
+    RelativeLayout:
+        id: rel
+        size_hint: 1 , 0.6
+        pos_hint: {'center_y': 0.5}
+        StencilView:
+            id: stencil1
+            Scatter:
+                id: scat
+                pos: -1*rel.width/2, 0
+                height: rel.height
+                width: rel.width*2.5
+                do_rotation: False
+                do_translation_y: False
+                do_scale: False
+                Image:
+                    id: my_image1
+                    size: rel.width*2.5, rel.height
+                    source: 'tabela.png'
+
+
+<Hipoteses>
+    Fundo:
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition = SlideTransition()
+                app.root.transition.direction = "right"
+                app.root.current = "ec"
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Hipóteses Diagnósticas"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/33)
+
+    FloatLayout:
+        size_hint: 0.31*634/300, 0.31
+        pos_hint: {'center_x': 0.17, 'center_y': 0.75}
+        canvas:
+            Color:
+                rgb: pal3
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                angle_start: 0
+                angle_end: 360
+    FloatLayout:
+        size_hint: 0.3*634/300, 0.3
+        pos_hint: {'center_x': 0.17, 'center_y': 0.75}
+        canvas:
+            Color:
+                rgb: 1, 1, 1, 1
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                source: 'medico.png'
+                angle_start: 0
+                angle_end: 360
+    Balao:
+        size_hint: 0.7, 0.08
+        pos_hint: {'x': 0.27, 'top': 0.72}
+    FloatLayout:
+        Label:
+            size_hint: 0.6, 0.1
+            color: (pal3)
+            text: "Que tal utilizar esta tabela\npara chegar ao diagnóstico?"
+            pos_hint: {'x': 0.325, "top": 0.735}
+            font_size: int(root.height/42)
+        Button:
+            size_hint: 0.37, 0.1
+            pos_hint: {'x': 0.56, 'top': 0.87}
+            background_down: "branco.png"
+            background_normal: "branco.png"
+            background_color: pal3
+        Image:
+            source: "tabela.png"
+            size_hint: 0.35, 0.2
+            pos_hint: {'x': 0.57, 'top': 0.92}
+        Button:
+            size_hint: 0.37, 0.1
+            pos_hint: {'x': 0.56, 'top': 0.87}
+            background_down: "branco.png"
+            background_normal: "branco.png"
+            background_color: 0, 0, 0, 0
+            text: "Ver Tabela"
+            font_size: root.height/40
+            bold: True
+            color: pal3
+            on_release:
+                app.root.transition = NoTransition()
+                app.root.current = "tab"
+
+<Resposta>
+    resparrow: resparrow.__self__
+    cadernoresposta: cadernoresposta.__self__
+    Fundo:
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Image:
+            id: resparrow
+            source: "rarrow.png"
+            pos_hint: {'x': 0.88, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+            color: (1, 1, 1, 0.5)
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition = SlideTransition()
+                app.root.transition.direction = "right"
+                app.root.current = "ec"
+        Button:
+            pos_hint: {'x': 0.86, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition = SlideTransition()
+                app.root.transition.direction = "left"
+                root.irplano()
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Hipóteses Diagnósticas"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/33)
+
+    FloatLayout:
+        size_hint: 0.31*634/300, 0.31
+        pos_hint: {'center_x': 0.17, 'center_y': 0.75}
+        canvas:
+            Color:
+                rgb: pal3
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                angle_start: 0
+                angle_end: 360
+    FloatLayout:
+        size_hint: 0.3*634/300, 0.3
+        pos_hint: {'center_x': 0.17, 'center_y': 0.75}
+        canvas:
+            Color:
+                rgb: 1, 1, 1, 1
+            Ellipse:
+                pos: self.pos
+                size: self.size
+                source: 'medico.png'
+                angle_start: 0
+                angle_end: 360
+    Balao:
+        size_hint: 0.7, 0.138
+        pos_hint: {'x': 0.27, 'top': 0.72}
+    FloatLayout:
+        Label:
+            size_hint: 0.6, 0.1
+            color: (pal3)
+            text: "Ordene as hipóteses a seguir, de acordo com a tabela, da mais provável à menos provável."
+            text_size: self.width, None
+            height: self.texture_size[1]
+            halign: "justify"
+            pos_hint: {'x': 0.316, "top": 0.71}
+            font_size: int(root.height/42)
+        Button:
+            size_hint: 0.37, 0.1
+            pos_hint: {'x': 0.56, 'top': 0.87}
+            background_down: "branco.png"
+            background_normal: "branco.png"
+            background_color: pal3
+        Image:
+            source: "tabela.png"
+            size_hint: 0.35, 0.2
+            pos_hint: {'x': 0.57, 'top': 0.92}
+        Button:
+            size_hint: 0.37, 0.1
+            pos_hint: {'x': 0.56, 'top': 0.87}
+            background_down: "branco.png"
+            background_normal: "branco.png"
+            background_color: 0, 0, 0, 0
+            text: "Ver Tabela"
+            font_size: root.height/40
+            bold: True
+            color: pal3
+            on_release:
+                app.root.transition = NoTransition()
+                app.root.current = "tab"
+        Button:
+            size_hint: 0.8, 1/12
+            pos_hint: {'center_x': 0.5, 'top': 0.2}
+            background_normal: "branco.png"
+            background_color: pal1
+            text: "Ver resposta"
+            font_size: root.height/28
+            on_release: root.verres()
+    RelativeLayout:
+        id: rel
+        size_hint: 1 , 0.35
+        pos_hint: {'top': 0.58}
+        Label:
+            id: limitesup
+            size: root.width, root.height/12
+            pos: 0, self.parent.height*0.98
+        Label:
+            id: limiteinf
+            size: root.width, root.height/12
+            pos: 0, 0 - self.height + self.parent.height*0.02
+        StencilView:
+            id: paihip
+            CustomScatter:
+                id: hip1
+                pos: int(root.width/2 - self.width/2), int(root.height*23/100)
+                size: root.width*0.8, root.height/12
+                do_rotation: False
+                do_translation_x: False
+                do_scale: False
+                Moldura:
+                    id: my_image1
+                    size: root.width*0.8, root.height/12
+                    Label:
+                        id: hip1t
+                        halign: "left"
+                        font_size: root.height/40
+                        text: 'Hipótese 1'
+                        text_size: self.width*0.96, None
+                        size_hint: 0.96, None
+                        pos_hint: {'x': 0.02, "center_y": 0.5}
+                        height: self.texture_size[1]
+                        color: pal3
+            CustomScatter:
+                id: hip2
+                pos: int(root.width/2 - self.width/2), int(root.height*14/100)
+                size: root.width*0.8, root.height/12
+                do_rotation: False
+                do_translation_x: False
+                do_scale: False
+                Moldura:
+                    id: my_image1
+                    size: root.width*0.8, root.height/12
+                    Label:
+                        id: hip2t
+                        halign: "left"
+                        font_size: root.height/40
+                        text: 'Hipótese 2'
+                        text_size: self.width*0.96, None
+                        size_hint: 0.96, None
+                        pos_hint: {'x': 0.02, "center_y": 0.5}
+                        height: self.texture_size[1]
+                        color: pal3
+            CustomScatter:
+                id: hip3
+                pos: int(root.width/2 - self.width/2), int(root.height*5/100)
+                size: my_image1.size
+                do_rotation: False
+                do_translation_x: False
+                do_scale: False
+                Moldura:
+                    id: my_image1
+                    size: root.width*0.8, root.height/12
+                    Label:
+                        id: hip3t
+                        halign: "left"
+                        font_size: root.height/40
+                        text: 'Hipótese 3'
+                        text_size: self.width*0.96, None
+                        size_hint: 0.96, None
+                        pos_hint: {'x': 0.02, "center_y": 0.5}
+                        height: self.texture_size[1]
+                        color: pal3
+    FloatLayout:
+        id: cadernoresposta
+        Button:
+            background_color: 0, 0, 0, 0.4
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        Caderno
+        Label:
+            id: hipresposta
+            halign: "left"
+            font_size: root.height/45
+            text: "Hip 1\nHip2\nHip3"
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.75}
+            height: self.texture_size[1]
+            color: pal3
+            markup: True
+            line_height: 2
+        Label:
+            id: tituloresposta
+            halign: "left"
+            font_size: root.height/35
+            text: "Ordem correta:"
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.8}
+            height: self.texture_size[1]
+            color: pal3
+            bold: True
+
+
+
+
+<Diagnostico>
+    tabela: tabela.__self__
+    FloatLayout:
+        pos_hint: {'top': 11/12}
+        canvas:
+            Color:
+                rgba: pal2
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Image:
+            source: "rarrow.png"
+            pos_hint: {'x': 0.88, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "ec"
+        Button:
+            pos_hint: {'x': 0.86, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "left"
+                app.root.current = "pt" if root.ok else "hd"
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Hipóteses Diagnósticas"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/33)
+    Label:
+        halign: "left"
+        font_size: root.height/36
+        text: 'Utilize a tabela a seguir para responder as questões:'
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 0.9}
+        height: self.texture_size[1]
+        color: 28/255, 43/255, 99/255, 1
+    Button:
+        size_hint: 0.6, None
+        height: root.height/18
+        pos_hint: {"x": 0.2, "top": 0.83}
+        text: "Modelo da tabela"
+        font_size: int(self.height/2)
+        on_release: root.abretabela()
+    Label:
+        halign: "left"
+        font_size: root.height/36
+        text: 'Qual a hipótese diagnóstica [b]mais[/b] provável?'
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 0.77}
+        height: self.texture_size[1]
+        color: 28/255, 43/255, 99/255, 1
+        markup: True
+    FloatLayout:
+        id: btnhd1
+        ToggleButton:
+            group: "hdmais"
+            text: root.hdum
+            size_hint: 0.93, None
+            height: root.height/28
+            pos_hint: {"x": 0.035, "top": 0.7}
+            font_size: int(self.height/1.6)
+        ToggleButton:
+            group: "hdmais"
+            text: root.hddois
+            size_hint: 0.93, None
+            height: root.height/28
+            pos_hint: {"x": 0.035, "top": 0.66}
+            font_size: int(self.height/1.6)
+        ToggleButton:
+            group: "hdmais"
+            text: root.hdtres
+            size_hint: 0.93, None
+            height: root.height/28
+            pos_hint: {"x": 0.035, "top": 0.62}
+            font_size: int(self.height/1.6)
+    Label:
+        halign: "left"
+        font_size: root.height/36
+        text: 'Qual a hipótese diagnóstica [b]menos[/b] provável?'
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 0.57}
+        height: self.texture_size[1]
+        color: 28/255, 43/255, 99/255, 1
+        markup: True
+    FloatLayout:
+        id: btnhd2
+        ToggleButton:
+            group: "hdmenos"
+            text: root.hdum
+            size_hint: 0.93, None
+            height: root.height/28
+            pos_hint: {"x": 0.035, "top": 0.50}
+            font_size: int(self.height/1.6)
+        ToggleButton:
+            group: "hdmenos"
+            text: root.hddois
+            size_hint: 0.93, None
+            height: root.height/28
+            pos_hint: {"x": 0.035, "top": 0.46}
+            font_size: int(self.height/1.6)
+        ToggleButton:
+            group: "hdmenos"
+            text: root.hdtres
+            size_hint: 0.93, None
+            height: root.height/28
+            pos_hint: {"x": 0.035, "top": 0.42}
+            font_size: int(self.height/1.6)
+    Button:
+        id: btngabarito
+        size_hint: 0.6, None
+        height: root.height/18
+        pos_hint: {"x": 0.2, "top": 0.35}
+        text: "Revelar gabarito:"
+        font_size: int(self.height/2)
+        on_release: root.revelargabarito()
+    Label:
+        id: titgab
+        halign: "left"
+        font_size: root.height/32
+        text: 'Gabarito:'
+        bold: True
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 0.35}
+        height: self.texture_size[1]
+        color: 28/255, 43/255, 99/255, 0
+    Label:
+        id: gab
+        halign: "left"
+        font_size: root.height/45
+        text: root.gabarito
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 0.31}
+        height: self.texture_size[1]
+        color: 28/255, 43/255, 99/255, 0
+
+    FloatLayout:
+        id: tabela
+        Button:
+            background_color: 0, 0, 0, 0.4
+            background_normal: "branco.png"
+            background_down: "branco.png"
+            on_release: self.parent.parent.remove_widget(self.parent)
+        Caderno
+        Label:
+            halign: "center"
+            font_size: root.height/30
+            text: "Rotacione o celular 90º"
+            text_size: self.width*0.96, None
+            size_hint: 0.96, None
+            pos_hint: {'x': 0.02, "top": 0.99}
+            height: self.texture_size[1]
+            color: pal3
+            bold: True
+
+        Image
+            source: "tabela.png"
+            allow_stretch: True
+            keep_ratio: True
+
+
+<PlanoTerapeutico>:
+    Fundo:
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "resp"
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Plano Terapeutico"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/26)
+    Label:
+        halign: "left"
+        font_size: root.height/40
+        text: root.textopt
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 10/11}
+        height: self.texture_size[1]
+        color: pal3
+    Button:
+        text: "Quero aprender mais"
+        size_hint: 0.86, 1/14
+        pos_hint: {"center_x": 0.5, 'top': 0.24}
+        background_normal: "branco.png"
+        background_color: pal1
+        font_size: root.height/32
+        on_release: root.aprender()
+    Button:
+        text: "Voltar a tela inicial"
+        size_hint: 0.86, 1/14
+        pos_hint: {"center_x": 0.5, 'top': 0.16}
+        background_normal: "branco.png"
+        background_color: pal1
+        font_size: root.height/32
+        on_release:
+            app.root.transition.direction = "right"
+            app.root.current = "inicio"
+
+<SaibaMais>
+    Fundo:
+    FloatLayout:
+        size_hint: 1, 1/12
+        pos_hint: {'top': 1}
+        canvas:
+            Color:
+                rgba: pal1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Image:
+            source: "larrow.png"
+            pos_hint: {'x': 0.02, 'center_y': 0.5}
+            size_hint: 0.1, 0.6
+        Button:
+            pos_hint: {'x': 0, 'center_y': 0.5}
+            size_hint: 0.14, 0.8
+            background_color: 0, 0, 0, 0
+            on_release:
+                app.root.transition.direction = "right"
+                app.root.current = "inicio"
+        Label:
+            size_hint: 1, 0.1
+            color: (1, 0.95, 0.95, 0.9)
+            text: "Saiba Mais"
+            pos_hint: {"top": 0.55}
+            font_size: int(root.height/26)
+    Label:
+        halign: "left"
+        font_size: root.height/45
+        text: root.textosaibamais
+        text_size: self.width*0.96, None
+        size_hint: 0.96, None
+        pos_hint: {'x': 0.02, "top": 10/11}
+        height: self.texture_size[1]
+        color: pal3
